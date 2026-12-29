@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
-import { gesture } from "../webxr-hand-gestures-phone/gesture.js";
+import { gesture } from "../webxr-hand-gestures-cross-platform/gesture.js";
 import { aimed, nearest, row } from "../shared/blocks.js";
 import { handOf } from "../shared/hand.js";
 import { edges, summary } from "../shared/surfaces.js";

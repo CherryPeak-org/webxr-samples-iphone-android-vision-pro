@@ -1,7 +1,7 @@
 {
-  "webxr-hand-tracking-phone": {
+  "webxr-hand-tracking-cross-platform": {
     "slug": "joints",
-    "description": "WebXR hand tracking on a phone: draw the 25 joints of each hand, with the back camera of an iPhone or Android phone or on Apple Vision Pro",
+    "description": "Cross-platform WebXR hand tracking: read 25 hand joints with the same code on iPhone, iPad, Android and Apple Vision Pro. By CherryPeak",
     "topics": [
       "webxr",
       "augmented-reality",
@@ -9,12 +9,14 @@
       "hand-tracking",
       "iphone",
       "android",
-      "visionos"
+      "visionos",
+      "cherrypeak",
+      "cross-platform"
     ]
   },
-  "webxr-pinch-grab-phone": {
+  "webxr-pinch-grab-cross-platform": {
     "slug": "pinch",
-    "description": "WebXR pinch and grab sample: pick up and move 3D objects with your fingers on a phone, with haptic feedback on iPhone",
+    "description": "Cross-platform WebXR pinch and grab: move 3D objects by hand with the same code on iPhone, iPad, Android and Apple Vision Pro, with haptics on iPhone. By CherryPeak",
     "topics": [
       "webxr",
       "augmented-reality",
@@ -24,12 +26,14 @@
       "haptics",
       "iphone",
       "android",
-      "visionos"
+      "visionos",
+      "cherrypeak",
+      "cross-platform"
     ]
   },
-  "webxr-hand-as-controller-phone": {
+  "webxr-hand-as-controller-cross-platform": {
     "slug": "point",
-    "description": "Use your hand as a WebXR controller on a phone: pinch is the trigger, a fist is the grip",
+    "description": "Cross-platform WebXR input: use your hand as a controller with the same code on iPhone, iPad, Android and Apple Vision Pro. By CherryPeak",
     "topics": [
       "webxr",
       "augmented-reality",
@@ -38,12 +42,14 @@
       "gamepad",
       "iphone",
       "android",
-      "visionos"
+      "visionos",
+      "cherrypeak",
+      "cross-platform"
     ]
   },
-  "webxr-hand-gestures-phone": {
+  "webxr-hand-gestures-cross-platform": {
     "slug": "gestures",
-    "description": "WebXR hand gesture recognition on a phone: fist, open hand, pinch, pointing, victory and thumbs up from hand joints",
+    "description": "Cross-platform WebXR hand gesture recognition: fist, pinch, pointing, victory, thumbs up with the same code on iPhone, iPad, Android and Apple Vision Pro. By CherryPeak",
     "topics": [
       "webxr",
       "augmented-reality",
@@ -53,24 +59,27 @@
       "hand-gestures",
       "iphone",
       "android",
-      "visionos"
+      "visionos",
+      "cherrypeak",
+      "cross-platform"
     ]
   },
   "webxr-camera-access-sample": {
     "slug": "camera",
-    "description": "WebXR raw camera access sample: read the camera picture during AR and pick a colour from it, on iPhone, iPad and Android",
+    "description": "WebXR raw camera access sample: read the camera picture during AR with the same code on iPhone, iPad and Android. By CherryPeak",
     "topics": [
       "webxr",
       "augmented-reality",
       "xr-browser",
       "camera-access",
       "iphone",
-      "android"
+      "android",
+      "cherrypeak"
     ]
   },
   "webxr-room-mesh-lidar-sample": {
     "slug": "room",
-    "description": "WebXR mesh detection sample: draw the room mesh from the LiDAR scanner of an iPhone or iPad, or from Apple Vision Pro",
+    "description": "WebXR mesh detection sample: draw the room mesh with the same code on iPhone and iPad with LiDAR and on Apple Vision Pro. By CherryPeak",
     "topics": [
       "webxr",
       "augmented-reality",
@@ -78,12 +87,13 @@
       "mesh-detection",
       "lidar",
       "iphone",
-      "visionos"
+      "visionos",
+      "cherrypeak"
     ]
   },
   "webxr-plane-detection-sample": {
     "slug": "labels",
-    "description": "WebXR plane detection sample: find tables, walls and doors by their label and hear when they appear",
+    "description": "Cross-platform WebXR plane detection: find tables, walls and doors with the same code on iPhone, iPad, Android and Apple Vision Pro. By CherryPeak",
     "topics": [
       "webxr",
       "augmented-reality",
@@ -91,12 +101,14 @@
       "plane-detection",
       "iphone",
       "android",
-      "visionos"
+      "visionos",
+      "cherrypeak",
+      "cross-platform"
     ]
   },
   "webxr-image-tracking-sample": {
     "slug": "images",
-    "description": "WebXR image tracking sample: recognise a printed picture and follow it in AR on iPhone, iPad, Android and Apple Vision Pro",
+    "description": "Cross-platform WebXR image tracking: recognise a printed picture and follow it in AR with the same code on iPhone, iPad, Android and Apple Vision Pro. By CherryPeak",
     "topics": [
       "webxr",
       "augmented-reality",
@@ -105,12 +117,14 @@
       "marker-tracking",
       "iphone",
       "android",
-      "visionos"
+      "visionos",
+      "cherrypeak",
+      "cross-platform"
     ]
   },
   "webxr-feature-detection-sample": {
     "slug": "features",
-    "description": "Check which WebXR features a device supports before AR starts: hand tracking, image tracking, planes, mesh, camera",
+    "description": "WebXR feature detection: check hand tracking, image tracking, planes, mesh and camera support before AR starts, on iPhone, iPad, Android and Apple Vision Pro. By CherryPeak",
     "topics": [
       "webxr",
       "augmented-reality",
@@ -118,7 +132,8 @@
       "feature-detection",
       "iphone",
       "android",
-      "visionos"
+      "visionos",
+      "cherrypeak"
     ]
   }
 }

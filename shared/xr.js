@@ -3,7 +3,7 @@ import { Brush } from "./brush.js";
 
 const byId = (id) => document.getElementById(id);
 
-/** A link that opens a page in XR Browser. Settings: https://ar.cherrypeak.eu/docs#links */
+/** A link that opens a page in XR Browser by CherryPeak. Settings: https://ar.cherrypeak.eu/docs#links */
 export function openLink(address, settings = {}) {
   const link = new URL("https://ar.cherrypeak.eu/open");
   link.searchParams.set("url", address);
@@ -37,7 +37,7 @@ export async function sample({ required = [], optional = [], options = () => ({}
   start.hidden = !canAR;
   if (!canAR) {
     open.hidden = false;
-    say("AR can’t start in this browser. Open the page in XR Browser.");
+    say("AR can’t start in this browser. Open the page in XR Browser by CherryPeak.");
     return;
   }
 
