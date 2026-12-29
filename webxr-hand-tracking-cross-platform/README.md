@@ -1,6 +1,6 @@
 # WebXR hand tracking for iPhone, iPad, Android and Apple Vision Pro
 
-This WebXR hand tracking sample reads the 25 joints of each hand and draws them in AR. The same code runs on iPhone, iPad, Android and Apple Vision Pro. You don't need a version for each device. Phones and tablets need no headset or extra hardware: the back camera follows the hands.
+This WebXR hand tracking sample reads the 25 joints of each hand and draws them in AR. The same code runs on iPhone, iPad, Android and Apple Vision Pro. You don't need a version for each device. Phones and tablets need no headset or extra hardware: the back camera follows the hands. That lets you test WebXR hand tracking without a headset, with the calls a headset uses.
 
 It is one plain web page with standard [WebXR](https://www.w3.org/TR/webxr/) calls: no library, no build step, no key. It runs in [XR Browser by CherryPeak](https://ar.cherrypeak.eu/xr-browser).
 

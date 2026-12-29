@@ -24,9 +24,12 @@ export function jointsOf(hand, frame, space) {
 export const handOf = (session, source) =>
   source.hand ? source : [...session.inputSources].find((other) => other.hand && other.handedness === source.handedness) ?? source;
 
+/** How thick the unseen hand is, compared with its joints. */
+const SLIM = 0.8;
+
 /**
  * Draws the joints, then the real hand as a shape nobody sees. What you draw after this hides behind the hand,
- * so people can tell how far away things are.
+ * or fades there with `brush.through`, so people can tell how far away things are.
  */
 export function drawHand(brush, joints) {
   for (const [name, { matrix, radius }] of joints) {
@@ -35,5 +38,5 @@ export function drawHand(brush, joints) {
   }
   const bones = BONES.map((names) => names.map((name) => joints.get(name))).filter(([from, to]) => from && to);
   for (const [from, to] of bones) brush.bar(from.point, to.point, 0.004, "#ffffff");
-  brush.unseen(() => bones.forEach(([from, to]) => brush.bar(from.point, to.point, from.radius + to.radius, "#ffffff")));
+  brush.unseen(() => bones.forEach(([from, to]) => brush.bar(from.point, to.point, (from.radius + to.radius) * SLIM, "#ffffff")));
 }

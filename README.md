@@ -1,6 +1,6 @@
 # WebXR samples by CherryPeak for iPhone, iPad, Android and Apple Vision Pro
 
-Cross-platform WebXR samples for hand tracking, pinch and grab, hand gestures, hands as controllers, image tracking, plane detection, room mesh, camera access and haptics. You write one web page, and the same code runs on iPhone, iPad, Android and Apple Vision Pro. There is no library, no build step and no key.
+Cross-platform WebXR samples for hand tracking, pinch and grab, hand gestures, hands as controllers, image tracking, plane detection, room mesh, camera access and haptics. You write one web page, and the same code runs on iPhone, iPad, Android and Apple Vision Pro. There is no library, no build step and no key. With a phone you can test WebXR hand tracking and hands as controllers without a headset.
 
 The samples run in [XR Browser by CherryPeak](https://ar.cherrypeak.eu/xr-browser), which [CherryPeak](https://cherrypeak.eu) develops and maintains. They use standard [WebXR](https://www.w3.org/TR/webxr/) calls.
 

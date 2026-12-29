@@ -4,7 +4,7 @@ import test from "node:test";
 import { gesture } from "../webxr-hand-gestures-cross-platform/gesture.js";
 import { aimed, nearest, row } from "../shared/blocks.js";
 import { handOf } from "../shared/hand.js";
-import { calm, CLOSES, curl, OPENS, poseOf, slips, times, undo } from "../shared/hold.js";
+import { calm, CLOSES, curl, OPENS, poseOf, settle, slips, times, undo } from "../shared/hold.js";
 import { edges, summary } from "../shared/surfaces.js";
 import { openLink } from "../shared/xr.js";
 
@@ -27,6 +27,13 @@ test("an open hand and a closed one are told apart", () => {
   const hand = (tip) => (name) => name === "wrist" ? [0, 0, 0] : name.endsWith("-tip") ? [0, tip, 0] : [0, 0.1, 0];
   assert.ok(curl(hand(0.14)) > OPENS && curl(hand(0.08)) < CLOSES);
   assert.equal(curl(() => undefined), Infinity);
+});
+
+test("a held block is calm in a hand that shakes, and keeps up with one that moves", () => {
+  let at = [0, 0, 0];
+  const seen = Array.from({ length: 60 }, (_, i) => (at = settle(at, [i % 2 ? 0.002 : -0.002, 0, 0]))[0]).slice(10);
+  assert.ok(Math.max(...seen) - Math.min(...seen) < 0.001, "4 mm of shaking become less than 1");
+  assert.deepEqual(settle([0, 0, 0], [0.05, 0, 0]), [0.05, 0, 0]);
 });
 
 test("a hand that is misread for a moment keeps hold, and longer when it can't be seen", () => {

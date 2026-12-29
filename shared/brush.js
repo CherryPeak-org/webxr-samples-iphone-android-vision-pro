@@ -12,8 +12,9 @@ void main() {
 const FRAGMENT = `
 precision mediump float;
 uniform vec3 color;
+uniform float alpha;
 varying float light;
-void main() { gl_FragColor = vec4(color * light, 1.0); }`;
+void main() { gl_FragColor = vec4(color * light, alpha); }`;
 
 const rgb = (hex) => [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16) / 255);
 
@@ -41,7 +42,7 @@ export class Brush {
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error("The shaders failed to link");
     this.program = program;
-    this.uniforms = Object.fromEntries(["projection", "view", "model", "color"].map((name) => [name, gl.getUniformLocation(program, name)]));
+    this.uniforms = Object.fromEntries(["projection", "view", "model", "color", "alpha"].map((name) => [name, gl.getUniformLocation(program, name)]));
     this.cube = this.#fill(gl.ARRAY_BUFFER, cube());
   }
 
@@ -50,6 +51,7 @@ export class Brush {
     const { gl, uniforms } = this;
     gl.useProgram(this.program);
     gl.enable(gl.DEPTH_TEST);
+    gl.uniform1f(uniforms.alpha, 1);
     gl.uniformMatrix4fv(uniforms.projection, false, view.projectionMatrix);
     gl.uniformMatrix4fv(uniforms.view, false, view.transform.inverse.matrix);
   }
@@ -103,6 +105,23 @@ export class Brush {
     this.gl.colorMask(true, true, true, true);
   }
 
+  /** Shows only what is hidden so far, faintly. Draw the same again after this, for the parts in the open. */
+  through(draw, alpha = 0.5) {
+    const { gl, uniforms } = this;
+    gl.enable(gl.BLEND);
+    gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.enable(gl.CULL_FACE); // Without its far sides a box never hides itself.
+    gl.depthFunc(gl.GREATER);
+    gl.depthMask(false);
+    gl.uniform1f(uniforms.alpha, alpha);
+    draw();
+    gl.uniform1f(uniforms.alpha, 1);
+    gl.depthMask(true);
+    gl.depthFunc(gl.LESS);
+    gl.disable(gl.CULL_FACE);
+    gl.disable(gl.BLEND);
+  }
+
   /** What is drawn after this covers everything before it. */
   onTop() { this.gl.clear(this.gl.DEPTH_BUFFER_BIT); }
 
@@ -132,8 +151,8 @@ function cube() {
     for (const [u, v] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) {
       const corner = [0, 0, 0];
       corner[axis] = side - 0.5;
-      corner[(axis + 1) % 3] = u - 0.5;
-      corner[(axis + 2) % 3] = v - 0.5;
+      corner[(axis + 1) % 3] = (side ? u : v) - 0.5; // Seen from outside, every side runs counterclockwise.
+      corner[(axis + 2) % 3] = (side ? v : u) - 0.5;
       out.push(...corner, lights[axis][side]);
     }
   }

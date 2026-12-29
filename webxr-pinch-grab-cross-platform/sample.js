@@ -1,7 +1,7 @@
 import { look, nearest, row } from "../shared/blocks.js";
 import { pointOf } from "../shared/brush.js";
 import { drawHand, handOf, jointsOf } from "../shared/hand.js";
-import { calm, CLOSES, curl, OPENS, palmOf, pinchOf, poseOf, slips, times, undo } from "../shared/hold.js";
+import { calm, CLOSES, curl, OPENS, palmOf, pinchOf, poseOf, settle, slips, times, undo } from "../shared/hold.js";
 import { buzz, sample, say } from "../shared/xr.js";
 
 /** A hand may close this long, in milliseconds, before it is at a block. */
@@ -47,7 +47,7 @@ sample({
         hand.hold = undefined;
         buzz(hand.source, 10);
       } else if (isHolding && place) {
-        hold.block.point = place;
+        hold.block.point = settle(hold.block.point, place);
         if (hand.turn) hold.block.turn = times(hand.turn, hold.turn);
       }
     };
@@ -99,13 +99,15 @@ sample({
         say(all.some((hand) => hand.hold) ? "Move it and turn it, then let go." : all.some((hand) => hand.near) ? "Pinch or close your hand." : "Reach for a block.");
       },
       draw(brush) {
-        // Hands first: a block shows in front of a hand and hides behind it.
+        // Hands first: a block shows in front of a hand and fades behind it.
         for (const { joints } of hands.values()) drawHand(brush, joints);
         const near = new Set([...hands.values()].map((hand) => hand.near));
-        for (const block of blocks) {
+        const drawBlocks = () => blocks.forEach((block) => {
           const { side, color } = look(block, near.has(block));
           brush.box(poseOf(block.turn, block.point), [side, side, side], color);
-        }
+        });
+        brush.through(drawBlocks);
+        drawBlocks();
       },
     };
   },

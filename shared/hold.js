@@ -2,7 +2,7 @@
 // No WebXR in here, only maths. `at(joint)` returns [x, y, z], or undefined while a joint is missing.
 
 /** How curled the straightest finger is. Below CLOSES the hand takes, above OPENS it lets go. An open hand is about 1.4, a fist 0.75. */
-export const CLOSES = 1.05, OPENS = 1.2;
+export const CLOSES = 1.05, OPENS = 1.12;
 /** Milliseconds an open hand, or one that can't be seen, keeps what it holds. */
 export const SLIP = 150, LOST = 500;
 
@@ -43,6 +43,12 @@ export const times = (a, b) => [
   a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2],
 ];
 export const undo = ([x, y, z, w]) => [-x, -y, -z, w];
+
+/** From one point towards the next: calm while the hand is still, at once when it moves far. */
+export function settle(from, to) {
+  const step = Math.min(1, Math.max(0.35, apart(from, to) / 0.015));
+  return step === 1 ? to : from.map((value, i) => value + (to[i] - value) * step);
+}
 
 /** From one turn towards the next: calm while the hand is still, at once when it turns far. */
 export function calm(from, to) {
