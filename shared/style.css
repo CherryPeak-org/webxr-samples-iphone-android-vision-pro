@@ -1,0 +1,22 @@
+:root { color-scheme: light; --ink: #190b2e; --action: #d21c4a }
+* { box-sizing: border-box }
+body { margin: 0; padding: 24px max(20px, 5vw); color: var(--ink); background: #fcfbff; font: 17px/1.5 system-ui, sans-serif }
+main { max-width: 40rem }
+h1 { font-size: 2.2rem; line-height: 1.1 }
+a { color: var(--action) }
+button, .button, select, input { font: inherit }
+button, .button { display: inline-block; min-height: 48px; padding: 11px 22px; border: 0; border-radius: 24px; color: #fff; background: var(--action); text-decoration: none; cursor: pointer }
+button:disabled { opacity: .5 }
+[hidden] { display: none !important }
+label { display: block; margin: 12px 0 }
+select, input { min-height: 44px; max-width: 100% }
+#panel #end { display: none }
+/* In AR the browser stretches the panel over the whole screen and makes it transparent, so the bar has its own colour. */
+#panel.in-ar .bar { position: fixed; inset: auto 0 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 16px 20px calc(16px + env(safe-area-inset-bottom)); color: #fff; background: rgb(25 11 46 / 80%) }
+#panel.in-ar #end { display: inline-block }
+#panel.in-ar #say { margin: 0 }
+/* Pick a colour: the circle in the middle, and the list. */
+#colour { display: none }
+#panel.in-ar #colour { position: fixed; top: 50%; left: 50%; display: grid; place-items: center; width: 120px; height: 120px; border: 12px solid #fff; border-radius: 50%; translate: -50% -50%; text-shadow: 0 0 6px #000 }
+#panel:not(.in-ar) #save { display: none }
+#saved li { margin: 8px 0; padding-left: 12px; list-style: none }

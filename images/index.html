@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Follow a print</title>
+<link rel="stylesheet" href="../shared/style.css">
+<body>
+  <main>
+    <p><a href="../">All samples</a></p>
+    <h1>Follow a print</h1>
+    <p>Choose a picture you have on paper. The page puts a frame around the print.</p>
+    <label>Picture <input id="picture" type="file" accept="image/*"></label>
+    <label>Width of the print in cm <input id="width" type="number" min="1" max="500" step="0.1" value="15"></label>
+    <button id="start" hidden>Start AR</button>
+    <a id="open" class="button" hidden>Open in XR Browser</a>
+    <div id="panel">
+      <div class="bar">
+        <p id="say" role="status"></p>
+        <button id="end">End AR</button>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="sample.js"></script>
+</body>
+</html>

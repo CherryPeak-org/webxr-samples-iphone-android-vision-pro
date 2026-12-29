@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>See your joints</title>
+<link rel="stylesheet" href="../shared/style.css">
+<body>
+  <main>
+    <p><a href="../">All samples</a></p>
+    <h1>See your joints</h1>
+    <p>Hold up one hand or both. The page draws the 25 joints it gets for each hand.</p>
+    <button id="start" hidden>Start AR</button>
+    <a id="open" class="button" hidden>Open in XR Browser</a>
+    <div id="panel">
+      <div class="bar">
+        <p id="say" role="status"></p>
+        <button id="end">End AR</button>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="sample.js"></script>
+</body>
+</html>

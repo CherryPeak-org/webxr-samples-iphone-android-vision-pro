@@ -1,0 +1,34 @@
+// Reads the joints of a hand and draws them.
+import { pointOf } from "./brush.js";
+
+const FINGERS = ["index", "middle", "ring", "pinky"].map((finger) =>
+  ["wrist", ...["metacarpal", "phalanx-proximal", "phalanx-intermediate", "phalanx-distal", "tip"].map((part) => `${finger}-finger-${part}`)]);
+const BONES = [["wrist", "thumb-metacarpal", "thumb-phalanx-proximal", "thumb-phalanx-distal", "thumb-tip"], ...FINGERS]
+  .flatMap((chain) => chain.slice(1).map((to, i) => [chain[i], to]));
+
+/** The joints that are known in this frame, by name. A joint can be lost for a moment, so any of them can be missing. */
+export function jointsOf(hand, frame, space) {
+  const joints = new Map();
+  for (const [name, joint] of hand) {
+    const pose = frame.getJointPose(joint, space);
+    if (pose) joints.set(name, { matrix: pose.transform.matrix, point: pointOf(pose.transform), radius: pose.radius });
+  }
+  return joints;
+}
+
+/**
+ * The input that has the joints for a select event. On Apple Vision Pro a pinch comes from a second input
+ * that has the same handedness but no `hand`. Everywhere else it is the hand itself.
+ */
+export const handOf = (session, source) =>
+  source.hand ? source : [...session.inputSources].find((other) => other.hand && other.handedness === source.handedness) ?? source;
+
+export function drawHand(brush, joints) {
+  for (const [name, { matrix, radius }] of joints) {
+    const side = Math.min(Math.max(radius, 0.005), 0.008);
+    brush.box(matrix, [side, side, side], name.endsWith("-tip") ? "#f93161" : "#ffffff");
+  }
+  for (const [from, to] of BONES) {
+    if (joints.has(from) && joints.has(to)) brush.bar(joints.get(from).point, joints.get(to).point, 0.004, "#ffffff");
+  }
+}
