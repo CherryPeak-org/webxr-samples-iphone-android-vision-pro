@@ -1,0 +1,124 @@
+{
+  "webxr-hand-tracking-phone": {
+    "slug": "joints",
+    "description": "WebXR hand tracking on a phone: draw the 25 joints of each hand, with the back camera of an iPhone or Android phone or on Apple Vision Pro",
+    "topics": [
+      "webxr",
+      "augmented-reality",
+      "xr-browser",
+      "hand-tracking",
+      "iphone",
+      "android",
+      "visionos"
+    ]
+  },
+  "webxr-pinch-grab-phone": {
+    "slug": "pinch",
+    "description": "WebXR pinch and grab sample: pick up and move 3D objects with your fingers on a phone, with haptic feedback on iPhone",
+    "topics": [
+      "webxr",
+      "augmented-reality",
+      "xr-browser",
+      "hand-tracking",
+      "pinch-gesture",
+      "haptics",
+      "iphone",
+      "android",
+      "visionos"
+    ]
+  },
+  "webxr-hand-as-controller-phone": {
+    "slug": "point",
+    "description": "Use your hand as a WebXR controller on a phone: pinch is the trigger, a fist is the grip",
+    "topics": [
+      "webxr",
+      "augmented-reality",
+      "xr-browser",
+      "hand-tracking",
+      "gamepad",
+      "iphone",
+      "android",
+      "visionos"
+    ]
+  },
+  "webxr-hand-gestures-phone": {
+    "slug": "gestures",
+    "description": "WebXR hand gesture recognition on a phone: fist, open hand, pinch, pointing, victory and thumbs up from hand joints",
+    "topics": [
+      "webxr",
+      "augmented-reality",
+      "xr-browser",
+      "hand-tracking",
+      "gesture-recognition",
+      "hand-gestures",
+      "iphone",
+      "android",
+      "visionos"
+    ]
+  },
+  "webxr-camera-access-sample": {
+    "slug": "camera",
+    "description": "WebXR raw camera access sample: read the camera picture during AR and pick a colour from it, on iPhone, iPad and Android",
+    "topics": [
+      "webxr",
+      "augmented-reality",
+      "xr-browser",
+      "camera-access",
+      "iphone",
+      "android"
+    ]
+  },
+  "webxr-room-mesh-lidar-sample": {
+    "slug": "room",
+    "description": "WebXR mesh detection sample: draw the room mesh from the LiDAR scanner of an iPhone or iPad, or from Apple Vision Pro",
+    "topics": [
+      "webxr",
+      "augmented-reality",
+      "xr-browser",
+      "mesh-detection",
+      "lidar",
+      "iphone",
+      "visionos"
+    ]
+  },
+  "webxr-plane-detection-sample": {
+    "slug": "labels",
+    "description": "WebXR plane detection sample: find tables, walls and doors by their label and hear when they appear",
+    "topics": [
+      "webxr",
+      "augmented-reality",
+      "xr-browser",
+      "plane-detection",
+      "iphone",
+      "android",
+      "visionos"
+    ]
+  },
+  "webxr-image-tracking-sample": {
+    "slug": "images",
+    "description": "WebXR image tracking sample: recognise a printed picture and follow it in AR on iPhone, iPad, Android and Apple Vision Pro",
+    "topics": [
+      "webxr",
+      "augmented-reality",
+      "xr-browser",
+      "image-tracking",
+      "marker-tracking",
+      "iphone",
+      "android",
+      "visionos"
+    ]
+  },
+  "webxr-feature-detection-sample": {
+    "slug": "features",
+    "description": "Check which WebXR features a device supports before AR starts: hand tracking, image tracking, planes, mesh, camera",
+    "topics": [
+      "webxr",
+      "augmented-reality",
+      "xr-browser",
+      "feature-detection",
+      "iphone",
+      "android",
+      "visionos"
+    ]
+  }
+}

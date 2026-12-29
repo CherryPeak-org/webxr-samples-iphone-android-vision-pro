@@ -2,21 +2,24 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pinch and move blocks</title>
+<title>WebXR camera access sample</title>
 <link rel="stylesheet" href="../shared/style.css">
 <body>
   <main>
     <p><a href="../">All samples</a></p>
-    <h1>Pinch and move blocks</h1>
-    <p>Take a block between thumb and index finger and put it somewhere else.</p>
+    <h1>Pick a colour</h1>
+    <p>Point the camera at something and save its colour. The page reads it from the camera picture.</p>
     <button id="start" hidden>Start AR</button>
     <a id="open" class="button" hidden>Open in XR Browser</a>
     <div id="panel">
       <div class="bar">
         <p id="say" role="status"></p>
+        <output id="colour"></output>
+        <button id="save">Save colour</button>
         <button id="end">End AR</button>
       </div>
     </div>
+    <ul id="saved"></ul>
   </main>
   <script type="module" src="sample.js"></script>
 </body>

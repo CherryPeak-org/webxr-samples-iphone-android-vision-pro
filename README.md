@@ -1,20 +1,22 @@
-# XR Browser samples
+# WebXR samples for iPhone, iPad, Android and Apple Vision Pro
 
-Small web pages that show what [XR Browser](https://ar.cherrypeak.eu/xr-browser) adds on top of WebXR: hands, pinches, gestures, hands as controllers, haptics, the camera picture, the room mesh, labelled surfaces and printed pictures.
+Hand tracking on a phone, pinch and grab, hand gestures, hands as controllers, haptics, camera access, room mesh, plane detection and image tracking. Small web pages that show what [XR Browser](https://ar.cherrypeak.eu/xr-browser) adds on top of WebXR.
+
+Each sample is also a repository of its own, with the same name as its folder. Change the code here: `node split.mjs <folder>` writes those repositories.
 
 You write one page. It makes the same [WebXR](https://www.w3.org/TR/webxr/) calls on iPhone, iPad, Apple Vision Pro and Android. There is no library, no build step and no key. Copy a folder, or a few lines.
 
 | Sample | What it shows | Ask for | iPhone and iPad | Apple Vision Pro | Android test app |
 |---|---|---|---|---|---|
-| [joints](joints/) · [try it](https://ar.cherrypeak.eu/samples/joints) | The 25 joints of each hand | `hand-tracking` | Experimental | Yes | Experimental |
-| [pinch](pinch/) · [try it](https://ar.cherrypeak.eu/samples/pinch) | Take a block and move it, with haptics | `hand-tracking` | Experimental | Yes, no haptics | Experimental, no haptics |
-| [point](point/) · [try it](https://ar.cherrypeak.eu/samples/point) | A hand that works as a VR controller | nothing | Experimental | Yes | Experimental |
-| [gestures](gestures/) · [try it](https://ar.cherrypeak.eu/samples/gestures) | Fist, open hand, pinch, pointing, victory, thumbs up | `hand-tracking` | Experimental | Yes | Experimental |
-| [camera](camera/) · [try it](https://ar.cherrypeak.eu/samples/camera) | Read a colour from the camera picture | `camera-access` | Experimental | No | Experimental |
-| [room](room/) · [try it](https://ar.cherrypeak.eu/samples/room) | The shape of the room as it is scanned | `mesh-detection` | With LiDAR | Yes | No |
-| [labels](labels/) · [try it](https://ar.cherrypeak.eu/samples/labels) | Hear about tables, walls or doors only | `plane-detection` | Labels on newer models | Yes | Surfaces without labels |
-| [images](images/) | Follow a printed picture | `image-tracking` | Experimental | Yes | Experimental |
-| [features](features/) · [try it](https://ar.cherrypeak.eu/samples/features) | What this device offers | nothing | Yes | Yes | Yes |
+| [webxr-hand-tracking-phone](webxr-hand-tracking-phone/) · [try it](https://ar.cherrypeak.eu/samples/joints) | The 25 joints of each hand | `hand-tracking` | Experimental | Yes | Experimental |
+| [webxr-pinch-grab-phone](webxr-pinch-grab-phone/) · [try it](https://ar.cherrypeak.eu/samples/pinch) | Take a block and move it, with haptics | `hand-tracking` | Experimental | Yes, no haptics | Experimental, no haptics |
+| [webxr-hand-as-controller-phone](webxr-hand-as-controller-phone/) · [try it](https://ar.cherrypeak.eu/samples/point) | A hand that works as a VR controller | nothing | Experimental | Yes | Experimental |
+| [webxr-hand-gestures-phone](webxr-hand-gestures-phone/) · [try it](https://ar.cherrypeak.eu/samples/gestures) | Fist, open hand, pinch, pointing, victory, thumbs up | `hand-tracking` | Experimental | Yes | Experimental |
+| [webxr-camera-access-sample](webxr-camera-access-sample/) · [try it](https://ar.cherrypeak.eu/samples/camera) | Read a colour from the camera picture | `camera-access` | Experimental | No | Experimental |
+| [webxr-room-mesh-lidar-sample](webxr-room-mesh-lidar-sample/) · [try it](https://ar.cherrypeak.eu/samples/room) | The shape of the room as it is scanned | `mesh-detection` | With LiDAR | Yes | No |
+| [webxr-plane-detection-sample](webxr-plane-detection-sample/) · [try it](https://ar.cherrypeak.eu/samples/labels) | Hear about tables, walls or doors only | `plane-detection` | Labels on newer models | Yes | Surfaces without labels |
+| [webxr-image-tracking-sample](webxr-image-tracking-sample/) | Follow a printed picture | `image-tracking` | Experimental | Yes | Experimental |
+| [webxr-feature-detection-sample](webxr-feature-detection-sample/) · [try it](https://ar.cherrypeak.eu/samples/features) | What this device offers | nothing | Yes | Yes | Yes |
 
 Experimental means it is off until the person turns it on in the settings, or a link does. Camera access has no such switch: the person is asked.
 

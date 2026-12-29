@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
-import { gesture } from "../gestures/gesture.js";
+import { gesture } from "../webxr-hand-gestures-phone/gesture.js";
 import { aimed, nearest, row } from "../shared/blocks.js";
 import { handOf } from "../shared/hand.js";
 import { edges, summary } from "../shared/surfaces.js";
@@ -68,10 +68,11 @@ test("a link keeps the whole address and writes spaces as %20", () => {
 
 test("every sample has a readme and a place in the lists, and links between files lead somewhere", () => {
   assert.equal(samples.length, 9);
+  assert.deepEqual(samples, Object.keys(JSON.parse(readFileSync(new URL("samples.json", root), "utf8"))).sort());
   const read = (path) => readFileSync(new URL(path, root), "utf8");
   for (const name of samples) {
     assert.ok(read("README.md").includes(`(${name}/)`), name);
-    assert.ok(read("AGENTS.md").includes("`" + name + "/`"), name);
+    assert.ok(read("AGENTS.md").includes(`/${name})`), name);
     assert.ok(read("index.html").includes(`href="${name}/"`), name);
   }
   for (const page of ["README.md", ...samples.map((name) => name + "/README.md")]) {

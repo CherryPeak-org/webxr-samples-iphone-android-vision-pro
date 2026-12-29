@@ -2,24 +2,21 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pick a colour</title>
+<title>Use your hand as a WebXR controller on a phone</title>
 <link rel="stylesheet" href="../shared/style.css">
 <body>
   <main>
     <p><a href="../">All samples</a></p>
-    <h1>Pick a colour</h1>
-    <p>Point the camera at something and save its colour. The page reads it from the camera picture.</p>
+    <h1>Point like a controller</h1>
+    <p>Your hand works as a VR controller. A pinch pulls the trigger, a fist squeezes the grip.</p>
     <button id="start" hidden>Start AR</button>
     <a id="open" class="button" hidden>Open in XR Browser</a>
     <div id="panel">
       <div class="bar">
         <p id="say" role="status"></p>
-        <output id="colour"></output>
-        <button id="save">Save colour</button>
         <button id="end">End AR</button>
       </div>
     </div>
-    <ul id="saved"></ul>
   </main>
   <script type="module" src="sample.js"></script>
 </body>

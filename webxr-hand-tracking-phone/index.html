@@ -2,19 +2,18 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Find the table</title>
+<title>Hand tracking on a phone with WebXR</title>
 <link rel="stylesheet" href="../shared/style.css">
 <body>
   <main>
     <p><a href="../">All samples</a></p>
-    <h1>Find the table</h1>
-    <p>Choose tables, walls or doors. The page hears only about the surfaces you chose.</p>
+    <h1>See your joints</h1>
+    <p>Hold up one hand or both. The page draws the 25 joints it gets for each hand.</p>
     <button id="start" hidden>Start AR</button>
     <a id="open" class="button" hidden>Open in XR Browser</a>
     <div id="panel">
       <div class="bar">
         <p id="say" role="status"></p>
-        <label>Look for <select id="kind"></select></label>
         <button id="end">End AR</button>
       </div>
     </div>
