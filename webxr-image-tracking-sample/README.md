@@ -12,7 +12,7 @@ It is one plain web page with standard [WebXR](https://www.w3.org/TR/webxr/) cal
 |---|---|---|
 | Experimental | Yes | Experimental |
 
-Experimental features are off until the person turns them on in the settings, or your link does.
+On iPhone, iPad and Apple Vision Pro image tracking is always on. In the Android test app it is off until the person turns it on, or your link does.
 
 XR Browser by CherryPeak is in TestFlight for iPhone, iPad and Apple Vision Pro. The Android app is still in testing.
 
@@ -40,7 +40,7 @@ for (const { imageSpace, index, trackingState } of frame.getImageTrackingResults
 - On phones, up to four pictures at a time.
 - These are the earlier names of the [WebXR Marker Tracking](https://immersive-web.github.io/image-tracking/) draft, which now says `marker-tracking`. XR Browser by CherryPeak doesn't accept the new name yet.
 
-To open your own copy with the right settings, add `images=1` to the [link](https://ar.cherrypeak.eu/docs#links).
+To open your own copy in the Android test app, add `images=1` to the [link](https://ar.cherrypeak.eu/docs#links). The other versions ignore it.
 
 [More in the docs](https://ar.cherrypeak.eu/docs#images)
 

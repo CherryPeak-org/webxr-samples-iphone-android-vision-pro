@@ -1,5 +1,6 @@
 import { aimed, look, row } from "../shared/blocks.js";
 import { at, pointOf } from "../shared/brush.js";
+import { calm, poseOf, slips, times, turnOf, undo } from "../shared/hold.js";
 import { buzz, sample, say } from "../shared/xr.js";
 
 /** Where an input points. A ray points along -Z of its space. */
@@ -17,70 +18,79 @@ sample({
   setup({ session, space }) {
     let blocks = [];
     let home = [];
-    const pointers = new Map(); // input source → { ray, grip, near, held, distance }
-    const pointerOf = (source) => {
-      if (!pointers.has(source)) pointers.set(source, {});
-      return pointers.get(source);
+    // "left", "right" or "none". A hand that was lost comes back as a new input, so the input itself is no key.
+    const pointers = new Map();
+    const pointerOf = ({ handedness }) => {
+      if (!pointers.has(handedness)) pointers.set(handedness, {});
+      return pointers.get(handedness);
     };
-    const drop = (source) => {
-      const pointer = pointerOf(source);
-      if (!pointer.held) return;
-      pointer.held.heldBy = null;
-      pointer.held = undefined;
-      buzz(source, 10);
+    const drop = (pointer) => {
+      if (!pointer.hold) return;
+      pointer.hold.block.heldBy = null;
+      pointer.hold = undefined;
+      buzz(pointer.source, 10);
+    };
+    const take = (pointer, hit) => {
+      pointer.hold = { ...hit, turn: pointer.turn ? times(undo(pointer.turn), hit.block.turn) : hit.block.turn };
+      hit.block.heldBy = pointer;
+      buzz(pointer.source, 40);
+    };
+    const carry = (pointer, now) => {
+      const { hold, ray, turn } = pointer;
+      // A trigger that is pulled again in time never let go.
+      if (slips(hold, pointer.isPulled, !!pointer.source, now)) drop(pointer);
+      else if (pointer.isPulled && pointer.source) {
+        hold.block.point = along(ray, hold.distance);
+        if (turn) hold.block.turn = times(turn, hold.turn);
+      }
     };
 
-    // The trigger. With hands as controllers it is a pinch.
-    session.addEventListener("selectstart", ({ frame, inputSource }) => {
-      if (inputSource.targetRayMode === "screen") return; // A finger on the screen.
-      const pointer = pointerOf(inputSource);
-      pointer.ray ??= rayOf(frame, inputSource, space); // New in this frame, as a pinch on Apple Vision Pro is.
-      const hit = pointer.ray && aimed(blocks, pointer.ray.origin, pointer.ray.direction);
-      if (!hit) return;
-      Object.assign(pointer, { held: hit.block, distance: hit.distance });
-      hit.block.heldBy = inputSource;
-      buzz(inputSource, 40);
+    // The trigger. With hands as controllers it is a pinch. `update` takes the block, with a fresh ray.
+    session.addEventListener("selectstart", ({ inputSource }) => {
+      if (inputSource.targetRayMode !== "screen") Object.assign(pointerOf(inputSource), { isPulled: true, isNew: true }); // "screen" is a finger.
     });
-    session.addEventListener("selectend", ({ inputSource }) => { if (pointers.has(inputSource)) drop(inputSource); });
+    session.addEventListener("selectend", ({ inputSource }) => { pointerOf(inputSource).isPulled = false; });
     // The grip. With hands as controllers it is a fist.
     session.addEventListener("squeezestart", () => {
-      [...pointers.keys()].forEach(drop);
-      blocks.forEach((block, i) => { block.point = home[i]; });
+      pointers.forEach(drop);
+      blocks.forEach((block, i) => Object.assign(block, { point: home[i], turn: [0, 0, 0, 1] }));
     });
-    session.addEventListener("inputsourceschange", ({ removed }) => removed.forEach((source) => {
-      if (pointers.has(source)) drop(source);
-      pointers.delete(source);
-    }));
 
     return {
-      update(frame, pose) {
+      update(frame, pose, time) {
         if (!blocks.length) {
           blocks = row(pose.transform.matrix, { ahead: 1.4, gap: 0.28, size: 0.12 });
           home = blocks.map((block) => block.point);
         }
-        for (const source of session.inputSources) {
-          if (source.targetRayMode === "screen" || source.hand) continue;
-          const pointer = pointerOf(source);
-          pointer.grip = source.gripSpace && frame.getPose(source.gripSpace, space)?.transform.matrix;
-          pointer.ray = rayOf(frame, source, space) ?? pointer.ray;
-          if (!pointer.ray) continue;
-          if (pointer.held) { pointer.held.point = along(pointer.ray, pointer.distance); continue; }
-          const near = aimed(blocks, pointer.ray.origin, pointer.ray.direction)?.block;
+        const sources = [...session.inputSources].filter((source) => source.targetRayMode !== "screen" && !source.hand);
+        sources.forEach(pointerOf);
+        for (const [side, pointer] of pointers) {
+          const source = sources.find((one) => one.handedness === side);
+          const grip = source?.gripSpace && frame.getPose(source.gripSpace, space)?.transform;
+          if (!source && !pointer.hold) pointer.turn = undefined;
+          if (grip) pointer.turn = calm(pointer.turn ?? turnOf(grip), turnOf(grip));
+          Object.assign(pointer, { source, grip: grip?.matrix, ray: (source && rayOf(frame, source, space)) ?? pointer.ray });
+          const { isNew } = pointer;
+          pointer.isNew = false;
+          if (pointer.hold) { carry(pointer, time); continue; }
+          const hit = source && pointer.ray && aimed(blocks, pointer.ray.origin, pointer.ray.direction);
+          const near = hit?.block;
+          if (hit && isNew) { take(pointer, hit); continue; }
           if (near && near !== pointer.near) buzz(source, 10);
           pointer.near = near;
         }
-        say(pointers.size ? "Pinch to pick up a block. Make a fist to put all back." : "Show your hand to the camera.");
+        say(sources.length ? "Pinch to pick up a block. Make a fist to put all back." : "Show your hand to the camera.");
       },
       draw(brush) {
         const all = [...pointers.values()];
         for (const block of blocks) {
           const { side, color } = look(block, all.some((pointer) => pointer.near === block));
-          brush.box(at(block.point), [side, side, side], color);
+          brush.box(poseOf(block.turn, block.point), [side, side, side], color);
         }
-        for (const { grip, ray, held, distance } of all) {
+        for (const { source, grip, ray, hold } of all) {
           if (grip) brush.box(grip, [0.014, 0.014, 0.1], "#ffffff");
-          if (!ray) continue;
-          const end = along(ray, held ? distance : aimed(blocks, ray.origin, ray.direction)?.distance ?? 1.5);
+          if (!source || !ray) continue;
+          const end = along(ray, hold ? hold.distance : aimed(blocks, ray.origin, ray.direction)?.distance ?? 1.5);
           brush.bar(ray.origin, end, 0.004, "#ffffff");
           brush.onTop();
           brush.box(at(end), [0.03, 0.03, 0.03], "#ffffff");

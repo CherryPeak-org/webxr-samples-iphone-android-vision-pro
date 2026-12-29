@@ -27,8 +27,8 @@ XR Browser by CherryPeak runs standard WebXR pages on iPhone, iPad, Apple Vision
 5. A pinch is `selectstart`, `select`, `selectend`. A pinching hand that leaves the picture sends `selectend` without `select`.
 6. On Apple Vision Pro in `hand-tracking` sessions, a pinch comes from a second input with the same `handedness` and no `hand`. Use `handOf` in [shared/hand.js](https://github.com/CherryPeak-org/webxr-samples-iphone-android-vision-pro/blob/main/shared/hand.js).
 7. A fist sends `squeeze` events on phones, but not from a bare hand on Vision Pro. To use a fist everywhere, read it from the joints as [webxr-hand-gestures-cross-platform](https://github.com/CherryPeak-org/webxr-hand-gestures-cross-platform) does.
-8. Key what a hand holds by the input source object, not by `handedness`. Let go on `selectend` and when `inputsourceschange` removes the source.
-9. One camera judges depth badly. Accept a pinch near a thing, not only inside it, and show what is within reach. `nearest` in [shared/blocks.js](https://github.com/CherryPeak-org/webxr-samples-iphone-android-vision-pro/blob/main/shared/blocks.js) does it.
+8. Key what a hand holds by `handedness`: a hand that was lost for a moment comes back as a new input source. Don't let go at once on `selectend`. Wait 150 ms while the hand is seen and 500 ms while it isn't, and keep the hold if the pinch comes back. `slips` in [shared/hold.js](https://github.com/CherryPeak-org/webxr-samples-iphone-android-vision-pro/blob/main/shared/hold.js) does it.
+9. One camera judges depth badly. Accept a pinch near a thing, not only inside it, and show what is within reach. Let things hide behind the hand, as `drawHand` in [shared/hand.js](https://github.com/CherryPeak-org/webxr-samples-iphone-android-vision-pro/blob/main/shared/hand.js) does. `nearest` in [shared/blocks.js](https://github.com/CherryPeak-org/webxr-samples-iphone-android-vision-pro/blob/main/shared/blocks.js) does it.
 10. Haptics are the page's job. Use `pulse` on the gamepad when there is one, else `navigator.vibrate?.()`. Only an iPhone vibrates. Always show the same thing on screen.
 11. A camera texture is valid only in the frame it came from. Never write to it. Read pixels a few times a second at most.
 12. Image tracking uses the names `image-tracking`, `getImageTrackingResults` and `getTrackedImageScores`. The current draft has renamed the feature to `marker-tracking`. XR Browser by CherryPeak doesn't accept that name yet.
@@ -42,7 +42,7 @@ XR Browser by CherryPeak runs standard WebXR pages on iPhone, iPad, Apple Vision
 https://ar.cherrypeak.eu/open?url=<percent-encoded address>&hands=hands
 ```
 
-`hands` is `off`, `hands` or `controllers`. `images=1` turns on printed pictures. `orientation` is `portrait` or `landscape`. In JavaScript, `URLSearchParams` writes a space as `+`: replace it with `%20`. `openLink` in [shared/xr.js](https://github.com/CherryPeak-org/webxr-samples-iphone-android-vision-pro/blob/main/shared/xr.js) does it.
+`hands` is `off`, `hands` or `controllers`. `images=1` turns on printed pictures in the Android test app. The other versions always recognise them. `orientation` is `portrait` or `landscape`. In JavaScript, `URLSearchParams` writes a space as `+`: replace it with `%20`. `openLink` in [shared/xr.js](https://github.com/CherryPeak-org/webxr-samples-iphone-android-vision-pro/blob/main/shared/xr.js) does it.
 
 ## Before you say it works
 

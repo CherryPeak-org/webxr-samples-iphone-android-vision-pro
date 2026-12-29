@@ -28,6 +28,7 @@ const direction = [-matrix[8], -matrix[9], -matrix[10]]; // A ray points along -
 ## Good to know
 
 - There is no feature to ask for. Open the page with `hands=controllers`, or choose Controllers in the settings.
+- A block turns with the hand, and stays in it when the camera loses the hand for up to half a second. See [hold.js](../shared/hold.js).
 - `gripSpace` is where the hand is, `targetRaySpace` where it points.
 - The buttons follow the `xr-standard` layout of [WebXR Gamepads](https://www.w3.org/TR/webxr-gamepads-module-1/): 0 is the trigger, 1 the grip.
 - `gamepad.hapticActuators[0].pulse(1, 40)` vibrates the iPhone in the other hand.

@@ -7,7 +7,7 @@ export function row(eye, { ahead, gap, size, lift = 0 }) {
   const [x, z] = [-eye[8] / span, -eye[10] / span];
   return COLORS.map((color, i) => {
     const side = (i - 2) * gap;
-    return { color, size, heldBy: null, point: [eye[12] + x * ahead - z * side, eye[13] - 0.1 + (i % 2 ? -lift : lift), eye[14] + z * ahead + x * side] };
+    return { color, size, heldBy: null, turn: [0, 0, 0, 1], point: [eye[12] + x * ahead - z * side, eye[13] - 0.1 + (i % 2 ? -lift : lift), eye[14] + z * ahead + x * side] };
   });
 }
 

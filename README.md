@@ -9,7 +9,7 @@ Each sample is also a repository of its own, with the same name as its folder. C
 | Sample | What it shows | Ask for | iPhone and iPad | Apple Vision Pro | Android |
 |---|---|---|---|---|---|
 | [webxr-hand-tracking-cross-platform](webxr-hand-tracking-cross-platform/) · [try it](https://ar.cherrypeak.eu/samples/joints) | The 25 joints of each hand | `hand-tracking` | Experimental | Yes | Experimental |
-| [webxr-pinch-grab-cross-platform](webxr-pinch-grab-cross-platform/) · [try it](https://ar.cherrypeak.eu/samples/pinch) | Take a block and move it, with haptics | `hand-tracking` | Experimental | Yes, no haptics | Experimental, no haptics |
+| [webxr-pinch-grab-cross-platform](webxr-pinch-grab-cross-platform/) · [try it](https://ar.cherrypeak.eu/samples/pinch) | Take a block with a pinch or the whole hand, move and turn it, with haptics | `hand-tracking` | Experimental | Yes, no haptics | Experimental, no haptics |
 | [webxr-hand-as-controller-cross-platform](webxr-hand-as-controller-cross-platform/) · [try it](https://ar.cherrypeak.eu/samples/point) | A hand that works as a VR controller | nothing | Experimental | Yes | Experimental |
 | [webxr-hand-gestures-cross-platform](webxr-hand-gestures-cross-platform/) · [try it](https://ar.cherrypeak.eu/samples/gestures) | Fist, open hand, pinch, pointing, victory, thumbs up | `hand-tracking` | Experimental | Yes | Experimental |
 | [webxr-camera-access-sample](webxr-camera-access-sample/) · [try it](https://ar.cherrypeak.eu/samples/camera) | Read a colour from the camera picture | `camera-access` | Experimental | No | Experimental |
@@ -39,6 +39,7 @@ Every folder has an `index.html`, a `sample.js` with the part worth copying, and
 | `xr.js` | Starts AR from a tap, runs the frame loop, vibrates, makes the link to XR Browser by CherryPeak |
 | `hand.js` | Reads joints, draws a hand, finds the hand that made a pinch |
 | `blocks.js` | Which block a pinch or a ray means. Only maths |
+| `hold.js` | Closed hand, turning, and holding on when a hand is misread. Only maths |
 | `surfaces.js` | Follows planes and meshes, and draws their outlines |
 | `brush.js` | Boxes and lines in plain WebGL. Use three.js or another library in its place |
 

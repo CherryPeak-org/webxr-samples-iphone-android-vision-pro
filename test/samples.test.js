@@ -4,6 +4,7 @@ import test from "node:test";
 import { gesture } from "../webxr-hand-gestures-cross-platform/gesture.js";
 import { aimed, nearest, row } from "../shared/blocks.js";
 import { handOf } from "../shared/hand.js";
+import { calm, CLOSES, curl, OPENS, poseOf, slips, times, undo } from "../shared/hold.js";
 import { edges, summary } from "../shared/surfaces.js";
 import { openLink } from "../shared/xr.js";
 
@@ -20,6 +21,32 @@ test("a pinch takes a block nearby, and depth counts less than height", () => {
   assert.equal(nearest(blocks, [x, y, z + 0.12], from), blocks[2]);
   blocks[2].heldBy = {};
   assert.equal(nearest(blocks, [x, y, z], from), undefined);
+});
+
+test("an open hand and a closed one are told apart", () => {
+  const hand = (tip) => (name) => name === "wrist" ? [0, 0, 0] : name.endsWith("-tip") ? [0, tip, 0] : [0, 0.1, 0];
+  assert.ok(curl(hand(0.14)) > OPENS && curl(hand(0.08)) < CLOSES);
+  assert.equal(curl(() => undefined), Infinity);
+});
+
+test("a hand that is misread for a moment keeps hold, and longer when it can't be seen", () => {
+  const hold = {};
+  assert.deepEqual([[false, true, 0], [false, true, 140], [true, true, 141], [false, true, 200], [false, true, 350]].map((args) => slips(hold, ...args)), [false, false, false, false, true]);
+  const lost = {};
+  assert.deepEqual([0, 499, 500].map((time) => slips(lost, false, false, time)), [false, false, true]);
+  // A hand that is back looks open until its pinch is read again.
+  const back = {};
+  assert.deepEqual([[false, false, 0], [false, true, 300], [false, true, 440], [false, true, 450]].map((args) => slips(back, ...args)), [false, false, false, true]);
+});
+
+test("turns add up, can be undone, and calm down while the hand is still", () => {
+  const half = Math.SQRT1_2, up = [0, half, 0, half], tilt = [half, 0, 0, half];
+  const near = (a, b) => a.forEach((value, i) => assert.ok(Math.abs(value - b[i]) < 1e-9));
+  near(times(undo(up), times(up, tilt)), tilt);
+  near(calm(up, up.map((value) => -value)), up); // The same turn, written the other way.
+  near(calm([0, 0, 0, 1], up), up);
+  assert.ok(calm([0, 0, 0, 1], [0, Math.sin(0.02), 0, Math.cos(0.02)])[1] < Math.sin(0.02) / 2);
+  assert.deepEqual([...poseOf(up, [1, 2, 3])].map((value) => Math.round(value) + 0), [0, 0, -1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 2, 3, 1]);
 });
 
 test("a ray takes the first block it hits and none behind it", () => {

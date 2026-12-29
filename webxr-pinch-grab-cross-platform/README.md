@@ -1,6 +1,6 @@
 # WebXR pinch and grab for iPhone, iPad, Android and Apple Vision Pro
 
-This WebXR sample lets you pick up 3D objects with a pinch, move them by hand and let go. The same code runs on iPhone, iPad, Android and Apple Vision Pro. You don't need a version for each device. An iPhone also vibrates when an object comes within reach, when you take it and when you let go.
+This WebXR sample lets you pick up 3D objects with a pinch or with your whole hand, move them, turn them and let go. An object shows in front of your hand or hides behind it, so you can tell how far away it is. The same code runs on iPhone, iPad, Android and Apple Vision Pro. You don't need a version for each device. An iPhone also vibrates when an object comes within reach, when you take it and when you let go.
 
 It is one plain web page with standard [WebXR](https://www.w3.org/TR/webxr/) calls: no library, no build step, no key. It runs in [XR Browser by CherryPeak](https://ar.cherrypeak.eu/xr-browser).
 
@@ -21,13 +21,24 @@ XR Browser by CherryPeak is in TestFlight for iPhone, iPad and Apple Vision Pro.
 The code is in [sample.js](sample.js). The part that matters:
 
 ```js
-session.addEventListener("selectstart", ({ inputSource }) => take(handOf(session, inputSource)));
-session.addEventListener("selectend", ({ inputSource }) => drop(handOf(session, inputSource)));
+// Taken: remember how the block is turned, as seen from the hand.
+hold.turn = times(undo(hand.turn), block.turn);
+
+// In each frame: let go only when the hand has been open for a while.
+if (slips(hold, isHolding, isSeen, time)) drop(hand);
+else if (isHolding && place) {
+  block.point = place;
+  block.turn = times(hand.turn, hold.turn);
+}
 ```
 
 ## Good to know
 
 - A pinch is accepted up to 6 cm from the edge of a block, and a difference in depth counts only a third. One camera judges depth less well than left, right, up and down.
+- A pinch comes from `selectstart` and `selectend`. A closed hand is read from the joints, because Apple Vision Pro sends no `squeeze` for a bare hand. See `curl` in [hold.js](../shared/hold.js).
+- A camera misreads a hand now and then. An open hand keeps the block for 150 ms, and a hand that can't be seen for 500 ms. Change `SLIP` and `LOST` in [hold.js](../shared/hold.js).
+- The block hides behind the hand because `drawHand` in [hand.js](../shared/hand.js) also draws the shape of the hand into the depth buffer, without colour. It is as exact as the joints are.
+- The block turns with the wrist. On iPhone and iPad without LiDAR, turning like a clock hand works best. Tilting is less exact there.
 - After `selectstart` the page keeps trying for half a second, because fingers often close before the hand arrives.
 - On Apple Vision Pro the pinch comes from a second input without joints. `handOf` in [hand.js](../shared/hand.js) finds the hand.
 - The vibration comes from this page, not from the browser. See `buzz` in [xr.js](../shared/xr.js). It works on iPhone, from version 1.0 (12) of XR Browser by CherryPeak.

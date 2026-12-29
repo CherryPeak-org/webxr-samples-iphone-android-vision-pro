@@ -16,7 +16,7 @@
   },
   "webxr-pinch-grab-cross-platform": {
     "slug": "pinch",
-    "description": "Cross-platform WebXR pinch and grab: move 3D objects by hand with the same code on iPhone, iPad, Android and Apple Vision Pro, with haptics on iPhone. By CherryPeak",
+    "description": "Cross-platform WebXR pinch and grab: move and turn 3D objects by hand with the same code on iPhone, iPad, Android and Apple Vision Pro, with haptics on iPhone. By CherryPeak",
     "topics": [
       "webxr",
       "augmented-reality",

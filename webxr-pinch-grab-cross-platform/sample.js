@@ -1,9 +1,10 @@
 import { look, nearest, row } from "../shared/blocks.js";
-import { at, pointOf } from "../shared/brush.js";
+import { pointOf } from "../shared/brush.js";
 import { drawHand, handOf, jointsOf } from "../shared/hand.js";
+import { calm, CLOSES, curl, FIST, OPENS, palmOf, pinchOf, poseOf, slips, times, undo } from "../shared/hold.js";
 import { buzz, sample, say } from "../shared/xr.js";
 
-/** A pinch may close this long, in milliseconds, before the hand is at a block. */
+/** A hand may close this long, in milliseconds, before it is at a block. */
 const PATIENCE = 500;
 
 sample({
@@ -13,70 +14,97 @@ sample({
     let blocks = [];
     let eye = [0, 0, 0];
     let now = 0;
-    const hands = new Map(); // input source → { joints, pinch, near, held, since }
-    const stateOf = (source) => {
-      if (!hands.has(source)) hands.set(source, { joints: new Map(), since: -Infinity });
-      return hands.get(source);
+    // "left" and "right". A hand that was lost comes back as a new input, so the input itself is no key.
+    const hands = new Map();
+    const stateOf = ({ handedness }) => {
+      if (!hands.has(handedness)) hands.set(handedness, { joints: new Map(), since: -Infinity });
+      return hands.get(handedness);
     };
 
-    const take = (source) => {
-      const hand = stateOf(source);
-      const block = hand.pinch && !hand.held && nearest(blocks, hand.pinch, eye);
-      if (!block) return;
-      Object.assign(hand, { held: block, near: block, since: -Infinity });
-      block.heldBy = source;
-      buzz(source, 40);
+    /** The block a hand could take now, with its fingertips or with the whole hand. */
+    const target = (hand) => {
+      const pinched = (hand.isPinching || !hand.isClosed) && hand.pinch && nearest(blocks, hand.pinch, eye);
+      if (pinched) return { block: pinched, by: "pinch" };
+      const palmed = (hand.isClosed || !hand.isPinching) && hand.palm && nearest(blocks, hand.palm, eye);
+      return palmed && { block: palmed, by: "palm" };
     };
-    const drop = (source) => {
-      const hand = stateOf(source);
-      hand.since = -Infinity;
-      if (!hand.held) return;
-      hand.held.heldBy = null;
-      hand.held = undefined;
-      buzz(source, 10);
+    const take = (hand) => {
+      const found = !hand.hold && target(hand);
+      if (!found) return;
+      // The block keeps its turn as seen from the hand, so that it turns with the hand from here on.
+      const turn = hand.turn ? times(undo(hand.turn), found.block.turn) : found.block.turn;
+      Object.assign(hand, { hold: { ...found, turn, isFist: found.by === "palm" }, near: found.block, since: -Infinity });
+      found.block.heldBy = hand;
+      buzz(hand.source, 40);
+    };
+    const carry = (hand) => {
+      const { hold } = hand, place = hand[hold.by];
+      // A hand that took the block with its fingertips may close around it.
+      if (!hand.isPinching && hand.curl < FIST) hold.isFist = true;
+      const isHolding = hold.isFist ? hand.curl < OPENS : hand.isPinching;
+      if (slips(hold, isHolding, !!place, now)) {
+        hold.block.heldBy = null;
+        hand.hold = undefined;
+        buzz(hand.source, 10);
+      } else if (isHolding && place) {
+        hold.block.point = place;
+        if (hand.turn) hold.block.turn = times(hand.turn, hold.turn);
+      }
     };
 
     // A pinch is a "select" in WebXR. If a pinching hand leaves the picture, selectend comes too.
     session.addEventListener("selectstart", ({ inputSource }) => {
       const source = handOf(session, inputSource);
-      stateOf(source).since = now;
-      take(source);
+      if (!source.hand && source.targetRayMode === "screen") return; // A finger on the screen.
+      Object.assign(stateOf(source), { isPinching: true, since: now }); // `update` takes the block, with fresh joints.
     });
-    session.addEventListener("selectend", ({ inputSource }) => drop(handOf(session, inputSource)));
-    session.addEventListener("inputsourceschange", ({ removed }) => {
-      for (const source of removed) if (hands.has(source)) { drop(source); hands.delete(source); }
+    session.addEventListener("selectend", ({ inputSource }) => {
+      const hand = stateOf(inputSource);
+      hand.isPinching = false;
+      if (!hand.isClosed) hand.since = -Infinity; // A closing hand looks like a pinch first.
     });
+
+    /** Reads where the hand is, how it is turned and whether all fingers are closed. */
+    const read = (hand, source, frame) => {
+      hand.joints = source ? jointsOf(source.hand, frame, space) : new Map();
+      const at = (name) => hand.joints.get(name)?.point;
+      const wrist = hand.joints.get("wrist");
+      Object.assign(hand, { source, pinch: pinchOf(at), palm: palmOf(at), curl: curl(at) });
+      if (!source && !hand.hold) hand.turn = undefined;
+      if (wrist) hand.turn = calm(hand.turn ?? wrist.turn, wrist.turn);
+      if (hand.curl < CLOSES && !hand.isClosed) Object.assign(hand, { isClosed: true, since: now });
+      else if (hand.curl > OPENS && hand.curl < Infinity) {
+        hand.isClosed = false;
+        if (!hand.isPinching) hand.since = -Infinity;
+      }
+    };
 
     return {
       update(frame, pose, time) {
         now = time;
         eye = pointOf(pose.transform);
-        if (!blocks.length) blocks = row(pose.transform.matrix, { ahead: 0.42, gap: 0.08, size: 0.035, lift: 0.05 });
-        for (const source of session.inputSources) {
-          if (!source.hand) continue;
-          const hand = stateOf(source);
-          hand.joints = jointsOf(source.hand, frame, space);
-          const thumb = hand.joints.get("thumb-tip"), index = hand.joints.get("index-finger-tip");
-          if (!thumb || !index) continue; // Lost for a moment: what the hand holds stays where it is.
-          hand.pinch = thumb.point.map((value, i) => (value + index.point[i]) / 2);
-
-          if (now - hand.since < PATIENCE) take(source);
-          if (hand.held) { hand.held.point = hand.pinch; continue; }
-          const near = nearest(blocks, hand.pinch, eye);
-          if (near && near !== hand.near) buzz(source, 10); // Felt once, when a block comes within reach.
+        if (!blocks.length) blocks = row(pose.transform.matrix, { ahead: 0.42, gap: 0.08, size: 0.05, lift: 0.05 });
+        const sources = [...session.inputSources].filter((source) => source.hand);
+        sources.forEach(stateOf);
+        for (const [side, hand] of hands) {
+          read(hand, sources.find((source) => source.handedness === side), frame);
+          if (now - hand.since < PATIENCE) take(hand);
+          if (hand.hold) { carry(hand); continue; }
+          const near = target(hand)?.block;
+          if (near && near !== hand.near) buzz(hand.source, 10); // Felt once, when a block comes within reach.
           hand.near = near;
         }
         const all = [...hands.values()];
-        say(all.some((hand) => hand.held) ? "Move it, then let go." : all.some((hand) => hand.near) ? "Pinch to take it." : "Reach for a block.");
+        say(all.some((hand) => hand.hold) ? "Move it and turn it, then let go." : all.some((hand) => hand.near) ? "Pinch or close your hand." : "Reach for a block.");
       },
       draw(brush) {
+        // Hands first: a block shows in front of a hand and hides behind it.
+        for (const { joints } of hands.values()) drawHand(brush, joints);
         const near = new Set([...hands.values()].map((hand) => hand.near));
         for (const block of blocks) {
           const { side, color } = look(block, near.has(block));
-          brush.box(at(block.point), [side, side, side], color);
+          brush.box(poseOf(block.turn, block.point), [side, side, side], color);
         }
-        brush.onTop(); // A held block sits between the fingers, so the hand is drawn over it.
-        for (const { joints } of hands.values()) drawHand(brush, joints);
       },
     };
   },

@@ -96,6 +96,13 @@ export class Brush {
     if (order) this.gl.deleteBuffer(order);
   }
 
+  /** What `draw` draws can't be seen, but hides what is drawn later behind it. */
+  unseen(draw) {
+    this.gl.colorMask(false, false, false, false);
+    draw();
+    this.gl.colorMask(true, true, true, true);
+  }
+
   /** What is drawn after this covers everything before it. */
   onTop() { this.gl.clear(this.gl.DEPTH_BUFFER_BIT); }
 
