@@ -1,7 +1,7 @@
 import { look, nearest, row } from "../shared/blocks.js";
 import { pointOf } from "../shared/brush.js";
 import { drawHand, handOf, jointsOf } from "../shared/hand.js";
-import { calm, CLOSES, curl, FIST, OPENS, palmOf, pinchOf, poseOf, slips, times, undo } from "../shared/hold.js";
+import { calm, CLOSES, curl, OPENS, palmOf, pinchOf, poseOf, slips, times, undo } from "../shared/hold.js";
 import { buzz, sample, say } from "../shared/xr.js";
 
 /** A hand may close this long, in milliseconds, before it is at a block. */
@@ -40,7 +40,7 @@ sample({
     const carry = (hand) => {
       const { hold } = hand, place = hand[hold.by];
       // A hand that took the block with its fingertips may close around it.
-      if (!hand.isPinching && hand.curl < FIST) hold.isFist = true;
+      if (!hand.isPinching && hand.curl < CLOSES) hold.isFist = true;
       const isHolding = hold.isFist ? hand.curl < OPENS : hand.isPinching;
       if (slips(hold, isHolding, !!place, now)) {
         hold.block.heldBy = null;
@@ -70,6 +70,7 @@ sample({
       const at = (name) => hand.joints.get(name)?.point;
       const wrist = hand.joints.get("wrist");
       Object.assign(hand, { source, pinch: pinchOf(at), palm: palmOf(at), curl: curl(at) });
+      if (!source) hand.isPinching = false;
       if (!source && !hand.hold) hand.turn = undefined;
       if (wrist) hand.turn = calm(hand.turn ?? wrist.turn, wrist.turn);
       if (hand.curl < CLOSES && !hand.isClosed) Object.assign(hand, { isClosed: true, since: now });

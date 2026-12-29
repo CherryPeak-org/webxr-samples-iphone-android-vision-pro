@@ -31,14 +31,16 @@ sample({
       buzz(pointer.source, 10);
     };
     const take = (pointer, hit) => {
-      pointer.hold = { ...hit, turn: pointer.turn ? times(undo(pointer.turn), hit.block.turn) : hit.block.turn };
+      // On Apple Vision Pro the input is there only while it pinches, so its absence means it let go.
+      const isBrief = pointer.source.targetRayMode === "transient-pointer";
+      pointer.hold = { ...hit, isBrief, turn: pointer.turn ? times(undo(pointer.turn), hit.block.turn) : hit.block.turn };
       hit.block.heldBy = pointer;
       buzz(pointer.source, 40);
     };
     const carry = (pointer, now) => {
       const { hold, ray, turn } = pointer;
       // A trigger that is pulled again in time never let go.
-      if (slips(hold, pointer.isPulled, !!pointer.source, now)) drop(pointer);
+      if (slips(hold, pointer.isPulled, !!pointer.source || hold.isBrief, now)) drop(pointer);
       else if (pointer.isPulled && pointer.source) {
         hold.block.point = along(ray, hold.distance);
         if (turn) hold.block.turn = times(turn, hold.turn);
@@ -67,6 +69,7 @@ sample({
         for (const [side, pointer] of pointers) {
           const source = sources.find((one) => one.handedness === side);
           const grip = source?.gripSpace && frame.getPose(source.gripSpace, space)?.transform;
+          if (!source) pointer.isPulled = false;
           if (!source && !pointer.hold) pointer.turn = undefined;
           if (grip) pointer.turn = calm(pointer.turn ?? turnOf(grip), turnOf(grip));
           Object.assign(pointer, { source, grip: grip?.matrix, ray: (source && rayOf(frame, source, space)) ?? pointer.ray });

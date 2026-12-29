@@ -37,6 +37,8 @@ test("a hand that is misread for a moment keeps hold, and longer when it can't b
   // A hand that is back looks open until its pinch is read again.
   const back = {};
   assert.deepEqual([[false, false, 0], [false, true, 300], [false, true, 440], [false, true, 450]].map((args) => slips(back, ...args)), [false, false, false, true]);
+  const flicker = {};
+  assert.ok([0, 96, 128, 224, 256, 352, 384, 480, 512].map((time, i) => slips(flicker, false, i % 4 < 2, time)).includes(true), "an open hand that comes and goes lets go");
 });
 
 test("turns add up, can be undone, and calm down while the hand is still", () => {

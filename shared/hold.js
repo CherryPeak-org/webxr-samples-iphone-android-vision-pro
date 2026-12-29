@@ -2,7 +2,7 @@
 // No WebXR in here, only maths. `at(joint)` returns [x, y, z], or undefined while a joint is missing.
 
 /** How curled the straightest finger is. Below CLOSES the hand takes, above OPENS it lets go. An open hand is about 1.4, a fist 0.75. */
-export const CLOSES = 1.05, OPENS = 1.2, FIST = 0.9;
+export const CLOSES = 1.05, OPENS = 1.2;
 /** Milliseconds an open hand, or one that can't be seen, keeps what it holds. */
 export const SLIP = 150, LOST = 500;
 
@@ -25,7 +25,9 @@ export const palmOf = (at) => middleOf([at("thumb-tip"), at("middle-finger-tip")
 
 /** Whether something slips out of the hand now. Call it in every frame: a hand that closes again in time never let go. */
 export function slips(hold, isHolding, isSeen, now) {
-  if (isHolding || (isSeen && hold.isLost)) hold.looseSince = now; // A hand that is back gets a moment to be read again.
+  const isBack = isSeen && hold.isLost && !hold.isBack; // A hand that is back gets a moment to be read again, once.
+  if (isHolding || isBack) hold.looseSince = now;
+  hold.isBack = !isHolding && (isBack || hold.isBack);
   hold.isLost = !isSeen;
   hold.looseSince ??= now;
   return !isHolding && now - hold.looseSince >= (isSeen ? SLIP : LOST);
