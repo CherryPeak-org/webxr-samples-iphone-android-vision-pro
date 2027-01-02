@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 import { gesture } from "../webxr-hand-gestures-cross-platform/gesture.js";
@@ -102,16 +103,39 @@ test("a link keeps the whole address and writes spaces as %20", () => {
   assert.ok(!link.includes("+"));
 });
 
-test("every sample has a readme and a place in the lists, and links between files lead somewhere", () => {
-  assert.equal(samples.length, 9);
-  assert.deepEqual(samples, Object.keys(JSON.parse(readFileSync(new URL("samples.json", root), "utf8"))).sort());
+test("the guides list every sample and use real files, exports and valid JavaScript", async () => {
   const read = (path) => readFileSync(new URL(path, root), "utf8");
+  assert.equal(samples.length, 9);
+  assert.deepEqual(samples, Object.keys(JSON.parse(read("samples.json"))).sort());
   for (const name of samples) {
-    assert.ok(read("README.md").includes(`(${name}/)`), name);
+    assert.ok(read("README.md").includes(`[${name}](${name}/)`), name);
     assert.ok(read("AGENTS.md").includes(`/${name})`), name);
     assert.ok(read("index.html").includes(`href="${name}/"`), name);
+    for (const file of ["README.md", "sample.js"]) {
+      assert.ok(read("llms.txt").includes(`https://raw.githubusercontent.com/CherryPeak-org/${name}/main/${file}`), name);
+    }
   }
-  for (const page of ["README.md", ...samples.map((name) => name + "/README.md")]) {
-    for (const [, link] of read(page).matchAll(/\]\((?!https:|#)([^)]+)\)/g)) assert.ok(existsSync(new URL(link, new URL(page, root))), page + " → " + link);
+  for (const dir of ["", ...samples.map((name) => name + "/")]) {
+    const page = dir + "README.md", md = read(page);
+    // App examples use the split layout. Markdown links use the collection layout.
+    const resolve = (path) => new URL(/^(?:\.\/)?shared\//.test(path) ? path : dir + path, root);
+    for (const [, link] of md.matchAll(/\]\((?!https:|#)([^)#]+)/g)) {
+      assert.ok(existsSync(new URL(dir + link, root)), page + " → " + link);
+    }
+    const names = new Set();
+    for (const [, file] of md.matchAll(/(?:`|"\$src\/)([\w./-]+\.(?:m?js|html|css|json|md|txt))[`"]/g)) {
+      assert.ok(existsSync(resolve(file)), page + " → " + file);
+      if (file.endsWith(".js") && file !== "sample.js") {
+        for (const key of Object.keys(await import(resolve(file)))) names.add(key);
+      }
+    }
+    for (const [, code] of md.matchAll(/```js[ \t]*\r?\n([\s\S]*?)```/g)) {
+      execFileSync(process.execPath, ["--input-type=module", "--check"], { input: code });
+      for (const [, list, path] of code.matchAll(/import\s*{([^}]+)}\s*from\s*["']([^"']+)["']/g)) {
+        const exports = await import(resolve(path));
+        for (const key of list.split(",")) assert.ok(Object.hasOwn(exports, key.trim()), page + " → " + key);
+      }
+    }
+    for (const [, key] of md.matchAll(/`(?:new )?(\w+)\(/g)) assert.ok(names.has(key), page + " → " + key);
   }
 });

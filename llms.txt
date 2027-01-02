@@ -1,0 +1,17 @@
+# WebXR samples by CherryPeak
+
+> Plain JavaScript examples for XR Browser by CherryPeak. Check each README for device support, experimental settings and instructions for an existing app.
+
+On phones use XR Browser by CherryPeak. The Android app is still in testing. Serve pages over HTTPS and request an AR session directly on a tap.
+
+## Samples
+
+- [webxr-hand-tracking-cross-platform](https://raw.githubusercontent.com/CherryPeak-org/webxr-hand-tracking-cross-platform/main/README.md): Read and draw the 25 joints of each tracked hand. [sample.js](https://raw.githubusercontent.com/CherryPeak-org/webxr-hand-tracking-cross-platform/main/sample.js)
+- [webxr-pinch-grab-cross-platform](https://raw.githubusercontent.com/CherryPeak-org/webxr-pinch-grab-cross-platform/main/README.md): Pick up, move and turn blocks with a pinch or a closed hand. [sample.js](https://raw.githubusercontent.com/CherryPeak-org/webxr-pinch-grab-cross-platform/main/sample.js)
+- [webxr-hand-as-controller-cross-platform](https://raw.githubusercontent.com/CherryPeak-org/webxr-hand-as-controller-cross-platform/main/README.md): Point at blocks and use a pinch as a controller trigger. [sample.js](https://raw.githubusercontent.com/CherryPeak-org/webxr-hand-as-controller-cross-platform/main/sample.js)
+- [webxr-hand-gestures-cross-platform](https://raw.githubusercontent.com/CherryPeak-org/webxr-hand-gestures-cross-platform/main/README.md): Recognise six gestures from finger joints. [sample.js](https://raw.githubusercontent.com/CherryPeak-org/webxr-hand-gestures-cross-platform/main/sample.js)
+- [webxr-camera-access-sample](https://raw.githubusercontent.com/CherryPeak-org/webxr-camera-access-sample/main/README.md): Read a colour from the camera picture during AR. [sample.js](https://raw.githubusercontent.com/CherryPeak-org/webxr-camera-access-sample/main/sample.js)
+- [webxr-room-mesh-lidar-sample](https://raw.githubusercontent.com/CherryPeak-org/webxr-room-mesh-lidar-sample/main/README.md): Draw a room mesh on Apple Vision Pro or an iPhone or iPad with LiDAR. [sample.js](https://raw.githubusercontent.com/CherryPeak-org/webxr-room-mesh-lidar-sample/main/sample.js)
+- [webxr-plane-detection-sample](https://raw.githubusercontent.com/CherryPeak-org/webxr-plane-detection-sample/main/README.md): Find planes by orientation or by label where available. [sample.js](https://raw.githubusercontent.com/CherryPeak-org/webxr-plane-detection-sample/main/sample.js)
+- [webxr-image-tracking-sample](https://raw.githubusercontent.com/CherryPeak-org/webxr-image-tracking-sample/main/README.md): Track a printed picture of known width. [sample.js](https://raw.githubusercontent.com/CherryPeak-org/webxr-image-tracking-sample/main/sample.js)
+- [webxr-feature-detection-sample](https://raw.githubusercontent.com/CherryPeak-org/webxr-feature-detection-sample/main/README.md): Check session support and available features before starting AR. [sample.js](https://raw.githubusercontent.com/CherryPeak-org/webxr-feature-detection-sample/main/sample.js)

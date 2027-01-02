@@ -1,10 +1,16 @@
 # WebXR samples by CherryPeak for iPhone, iPad, Android and Apple Vision Pro
 
-Cross-platform WebXR samples for hand tracking, pinch and grab, hand gestures, hands as controllers, image tracking, plane detection, room mesh, camera access and haptics. You write one web page, and the same code runs on iPhone, iPad, Android and Apple Vision Pro. There is no library, no build step and no key. With a phone you can test WebXR hand tracking and hands as controllers without a headset.
+Try [WebXR](https://www.w3.org/TR/webxr/) hand tracking, gestures, camera access and more with plain JavaScript. No library, build step or key. On phones use [XR Browser by CherryPeak](https://ar.cherrypeak.eu/xr-browser). Check the table for each device.
 
-The samples run in [XR Browser by CherryPeak](https://ar.cherrypeak.eu/xr-browser), which [CherryPeak](https://cherrypeak.eu) develops and maintains. They use standard [WebXR](https://www.w3.org/TR/webxr/) calls.
+## Build with an AI agent
 
-Each sample is also a repository of its own, with the same name as its folder. Change the code here: `node split.mjs <folder>` writes those repositories.
+> Add pinch and grab to my app using https://github.com/CherryPeak-org/webxr-samples-iphone-android-vision-pro. Read AGENTS.md and the pinch sample README. Keep my framework and UI, or start a plain site if the folder is empty. Start AR on a tap, clean up on unmount and tell me what to check on a device.
+
+Replace “pinch and grab” with a task below. [AGENTS.md](AGENTS.md) covers installation and session handling. [llms.txt](llms.txt) links to the raw guides and source.
+
+## Choose a sample
+
+Each sample is also a repository of its own, with the same name as its folder. Edit the code here and run `node split.mjs <folder>` to write the separate copies.
 
 | Sample | What it shows | Ask for | iPhone and iPad | Apple Vision Pro | Android |
 |---|---|---|---|---|---|
@@ -18,13 +24,11 @@ Each sample is also a repository of its own, with the same name as its folder. C
 | [webxr-image-tracking-sample](webxr-image-tracking-sample/) | Follow a printed picture | `image-tracking` | Experimental | Yes | Experimental |
 | [webxr-feature-detection-sample](webxr-feature-detection-sample/) · [try it](https://ar.cherrypeak.eu/samples/features) | What this device offers | nothing | Yes | Yes | Yes |
 
-The code stays the same where a device lacks a feature: the page asks for it, and says so when it isn't there.
-
-Experimental means it is off until the person turns it on in the settings, or a link does. Camera access has no such switch: the person is asked.
+Experimental features can depend on settings. Use the sample’s link for hands or for image tracking on Android. Camera access asks for permission.
 
 ## Run them
 
-AR needs HTTPS and a device. Put the folder on any static host with HTTPS and open `index.html` in XR Browser by CherryPeak. In another browser each page shows a link that opens it in XR Browser by CherryPeak with the right settings.
+Serve the collection or a split repository over HTTPS. Open `index.html` in XR Browser by CherryPeak on a supported device. The AR pages offer an open link when immersive AR is unavailable.
 
 To work from your own computer, serve the folder over HTTPS with a certificate you made yourself. On iPhone, iPad and Vision Pro, tap the version in the app's settings three times and turn on Debug on local network.
 
@@ -32,22 +36,18 @@ XR Browser by CherryPeak is in TestFlight for iPhone, iPad and Apple Vision Pro.
 
 ## How a sample is built
 
-Every folder has an `index.html`, a `sample.js` with the part worth copying, and a `README.md`.
+Each sample has a page, a script and a guide. See [the hand tracking page](webxr-hand-tracking-cross-platform/index.html), [its script](webxr-hand-tracking-cross-platform/sample.js) and [its README](webxr-hand-tracking-cross-platform/README.md).
 
 | File in [shared](shared/) | What it does |
 |---|---|
-| `xr.js` | Starts AR from a tap, runs the frame loop, vibrates, makes the link to XR Browser by CherryPeak |
-| `hand.js` | Reads joints, draws a hand, finds the hand that made a pinch |
-| `blocks.js` | Which block a pinch or a ray means. Only maths |
-| `hold.js` | Closed hand, turning, and holding on when a hand is misread. Only maths |
-| `surfaces.js` | Follows planes and meshes, and draws their outlines |
-| `brush.js` | Boxes and lines in plain WebGL. Use three.js or another library in its place |
+| `shared/xr.js` | Starts AR from a tap, runs the frame loop, vibrates, makes the link to XR Browser by CherryPeak |
+| `shared/hand.js` | Reads joints, draws a hand, finds the hand that made a pinch |
+| `shared/blocks.js` | Which block a pinch or a ray means. Only maths |
+| `shared/hold.js` | Closed hand, turning, and holding on when a hand is misread. Only maths |
+| `shared/surfaces.js` | Follows planes and meshes, and draws their outlines |
+| `shared/brush.js` | Boxes and lines in plain WebGL. You can use your own renderer |
 
 Run the tests with `node --test` (Node 22 or newer).
-
-## With an AI agent
-
-Point your agent at [AGENTS.md](AGENTS.md). It has the rules that are easy to get wrong.
 
 ## More
 
@@ -55,8 +55,8 @@ Point your agent at [AGENTS.md](AGENTS.md). It has the rules that are easy to ge
 
 ## Who makes this
 
-[CherryPeak](https://cherrypeak.eu) develops and maintains these samples and [XR Browser by CherryPeak](https://ar.cherrypeak.eu/xr-browser), the browser they run in. XR Browser by CherryPeak brings WebXR features such as hand tracking, image tracking and the room mesh to web pages on iPhone, iPad, Android and Apple Vision Pro. We follow the public WebXR standards of the W3C and the Immersive Web groups, so your code stays yours.
+[CherryPeak](https://cherrypeak.eu) develops and maintains these samples and [XR Browser by CherryPeak](https://ar.cherrypeak.eu/xr-browser).
 
 Questions or a project in mind? [Get in touch with CherryPeak](https://ar.cherrypeak.eu/#contact). Found a bug? Open an issue here.
 
-The code is under the [MIT license](LICENSE). The names and logos of CherryPeak and XR Browser by CherryPeak are not part of it.
+The code is under the [MIT licence](LICENSE). The names and logos of CherryPeak and XR Browser by CherryPeak are not part of it.
