@@ -27,5 +27,5 @@ for (const name of Object.keys(JSON.parse(readFileSync("samples.json", "utf8")))
   }
   const shared = needs(readFileSync(join(name, "sample.js"), "utf8"));
   for (const file of [...shared, "style.css"]) cpSync(join("shared", file), join(to, "shared", file));
-  for (const file of ["AGENTS.md", "LICENSE", ".gitignore"]) cpSync(file, join(to, file));
+  for (const file of ["AGENTS.md", "llms.txt", "LICENSE", ".gitignore"]) cpSync(file, join(to, file));
 }
